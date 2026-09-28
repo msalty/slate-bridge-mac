@@ -138,9 +138,13 @@ app → **Open** → **Open**.
 3. It syncs straight away, then every 15 minutes, when your calendars or
    contacts change, when the Mac wakes, and whenever you choose **Sync Now**.
 
-The menu shows the last sync ("Synced 4 min ago · 312 events · 58 contacts")
-and any problems. The full report of the last run is in
-`~/Library/Logs/slate-bridge-mac/last-sync.log`.
+The menu shows the last sync ("Synced 4 min ago · 312 events · 58 contacts"),
+the most recent changes, and any problems. **Show Activity…** opens a window
+with every recent sync: when it ran, what set it off ("Contacts changed",
+"Every 15 minutes", "Sync Now"…), and each file it created, updated, moved or
+deleted, with a button to show the file in Finder. That lets you follow an edit
+made on another device to the moment it reached this Mac. The full report of
+the last run is also in `~/Library/Logs/slate-bridge-mac/last-sync.log`.
 
 Try it on an empty folder first if you like: choose a new folder as the
 vault, sync, and look at what it wrote.

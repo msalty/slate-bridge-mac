@@ -26,8 +26,11 @@ final class AppModel: ObservableObject {
     @Published private(set) var now = Date()
 
     let sources = LiveSources()
+    let activity = ActivityLog()
     private let log = Logger(subsystem: "slate-bridge-mac", category: "sync")
-    private var again = false
+    /// Why the next run is wanted: gathered while one is under way or while
+    /// a store is settling, so the run after says everything it was for.
+    private var pending: Set<Trigger> = []
     private var soon: Task<Void, Never>?
     private var timers: [Timer] = []
     private var observers: [NSObjectProtocol] = []
@@ -46,44 +49,48 @@ final class AppModel: ObservableObject {
             if settings.selection == nil, granted.calendars, granted.contacts {
                 settings.selection = sources.defaultSelection()
             }
-            syncNow()
+            syncNow(.launch)
         }
         timers.append(Timer.scheduledTimer(withTimeInterval: 15 * 60, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.syncNow() }
+            Task { @MainActor in self?.syncNow(.timer) }
         })
         timers.append(Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.now = Date() }
         })
         let center = NotificationCenter.default
-        for name in [Notification.Name.EKEventStoreChanged, .CNContactStoreDidChange] {
+        for (name, trigger) in [(Notification.Name.EKEventStoreChanged, Trigger.calendars),
+                                (.CNContactStoreDidChange, .contacts)] {
             observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                Task { @MainActor in self?.syncSoon() }
+                Task { @MainActor in self?.syncSoon(trigger) }
             })
         }
         observers.append(NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in self?.syncSoon() }
+            Task { @MainActor in self?.syncSoon(.wake) }
         })
     }
 
     /// A store says something changed: wait for it to settle, then sync once.
-    func syncSoon(after seconds: Double = 10) {
+    func syncSoon(_ trigger: Trigger, after seconds: Double = 10) {
+        pending.insert(trigger)
         soon?.cancel()
         soon = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
-            guard !Task.isCancelled else { return }
-            self?.syncNow()
+            guard !Task.isCancelled, let self else { return }
+            self.syncNow(nil)
         }
     }
 
     // MARK: - Syncing
 
-    func syncNow(confirming: Set<String> = []) {
-        guard !syncing else {
-            again = true
-            return
-        }
+    /// `trigger` nil runs for whatever is pending.
+    func syncNow(_ trigger: Trigger?, confirming: Set<String> = []) {
+        if let trigger { pending.insert(trigger) }
+        guard !syncing else { return }
+        guard !pending.isEmpty || !confirming.isEmpty else { return }
+        let triggers = Trigger.allCases.filter(pending.contains)
+        pending = []
         guard access.calendars || access.contacts else {
             problems = ["No access to Calendars or Contacts: allow Slate Bridge in System Settings → Privacy & Security."]
             return
@@ -127,12 +134,13 @@ final class AppModel: ObservableObject {
             case .failure(let e): log.error("sync failed: \(String(describing: e), privacy: .public)")
             }
             Self.writeLog(result)
-            await MainActor.run { [weak self] in self?.finish(result) }
+            await MainActor.run { [weak self] in self?.finish(result, triggers: triggers) }
         }
     }
 
-    private func finish(_ result: Result<SyncReport, Error>) {
+    private func finish(_ result: Result<SyncReport, Error>, triggers: [Trigger]) {
         syncing = false
+        activity.record(ActivityEntry(date: Date(), triggers: triggers, result: result))
         switch result {
         case .success(let r):
             lastSync = Date()
@@ -144,10 +152,8 @@ final class AppModel: ObservableObject {
             problems = ["The sync failed: \(e)"]
         }
         now = Date()
-        if again {
-            again = false
-            syncNow()
-        }
+        // Asked for again while this one ran.
+        if !pending.isEmpty { syncNow(nil) }
     }
 
     /// The last run's report, beside the app's other logs, for reading when
@@ -187,7 +193,7 @@ final class AppModel: ObservableObject {
         alert.addButton(withTitle: "Delete")
         alert.addButton(withTitle: "Cancel")
         NSApp.activate(ignoringOtherApps: true)
-        if alert.runModal() == .alertFirstButtonReturn { syncNow(confirming: [key]) }
+        if alert.runModal() == .alertFirstButtonReturn { syncNow(.confirmed, confirming: [key]) }
     }
 
     // MARK: - Login item

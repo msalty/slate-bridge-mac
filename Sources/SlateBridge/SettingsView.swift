@@ -64,7 +64,7 @@ struct GeneralPane: View {
             }
         }
         .formStyle(.grouped)
-        .onChange(of: model.settings) { model.syncSoon(after: 3) }
+        .onChange(of: model.settings) { model.syncSoon(.settings, after: 3) }
     }
 
     func chooseVault() {
@@ -121,7 +121,7 @@ struct AccountsPane: View {
         }
         .formStyle(.grouped)
         .onAppear(perform: reload)
-        .onChange(of: model.settings) { model.syncSoon(after: 3) }
+        .onChange(of: model.settings) { model.syncSoon(.settings, after: 3) }
     }
 
     func reload() {
