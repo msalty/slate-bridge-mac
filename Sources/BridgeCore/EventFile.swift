@@ -3,7 +3,11 @@ import Foundation
 /// A meeting's file (§2.1, §3, §7).
 public enum EventFile {
     /// `attendees` are the rendered items (§6.4), or nil for no key at all.
-    public static func render(_ e: EventRecord, source: String, attendees: [String]?) -> String {
+    /// `homeZone` is the owner's own zone: a meeting held in any other says
+    /// so in its body ("Tokyo time"). A setting, never the Mac's zone of the
+    /// moment, so travelling rewrites nothing (§6.5).
+    public static func render(_ e: EventRecord, source: String, attendees: [String]?,
+                              homeZone: String? = nil) -> String {
         let title = displayTitle(e.title)
         var location = nonEmpty(e.location).map(locationLine)
         var url = nonEmpty(e.url)
@@ -33,11 +37,25 @@ public enum EventFile {
         fm.scalar("source", source)
         fm.scalar("uid", e.uid)
 
-        var text = fm.text + "\n# \(oneLineText(title))\n"
-        if let body = e.notes.flatMap({ ShortBody.make($0, liftedURL: url) }) {
-            text += "\n\(body)\n"
+        // The body: the same details laid out for reading, as a contact's
+        // are — when, where, how to join, who, and what it is about.
+        var blocks = ["# \(oneLineText(title))"]
+        var details = ["- **When:** \(When.text(e.timing, homeZone: homeZone))"]
+        if let location { details.append("- **Where:** \(location)") }
+        if let url { details.append("- **\(JoinLink.isJoinURL(url) ? "Join" : "Link"):** <\(url)>") }
+        if let calendar = nonEmpty(e.calendar) { details.append("- **Calendar:** \(oneLineText(calendar))") }
+        blocks.append(details.joined(separator: "\n"))
+        if let attendees {
+            blocks.append("## Attendees\n\n" + attendees.map { "- \($0)" }.joined(separator: "\n"))
+        } else {
+            // Above the cap there is no list (§6.4), but how many is still news.
+            let others = e.attendees.filter { !$0.isCurrentUser }.count
+            if others > 0 { blocks.append("## Attendees\n\n\(others) attendee\(others == 1 ? "" : "s")") }
         }
-        return text
+        if let body = e.notes.flatMap({ ShortBody.make($0, liftedURL: url) }) {
+            blocks.append("## Description\n\n\(body)")
+        }
+        return fm.text + "\n" + blocks.joined(separator: "\n\n") + "\n"
     }
 
     /// The title as typed, trimmed; `Untitled` when there is none.

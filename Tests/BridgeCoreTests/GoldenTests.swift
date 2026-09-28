@@ -25,7 +25,7 @@ import Testing
     func event(_ source: String, _ uid: String) -> String {
         let e = account(source).events!.first { $0.uid == uid }!
         let items = AttendeeLinking.items(e.attendees, directory: directory, cap: AttendeeLinking.defaultCap)
-        return EventFile.render(e, source: source, attendees: items)
+        return EventFile.render(e, source: source, attendees: items, homeZone: records.homeZone)
     }
 
     func contact(_ source: String, _ uid: String) -> String {

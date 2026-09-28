@@ -171,6 +171,11 @@ public struct RecordSet: Codable, Sendable {
     }
 
     public var accounts: [Account]
+    /// The zone the records were read in, for the body's zone labels.
+    public var homeZone: String?
 
-    public init(accounts: [Account]) { self.accounts = accounts }
+    public init(accounts: [Account], homeZone: String? = nil) {
+        self.accounts = accounts
+        self.homeZone = homeZone
+    }
 }

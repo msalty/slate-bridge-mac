@@ -26,6 +26,8 @@ import Testing
 
             # Standup
 
+            - **When:** Tuesday 22 September 2026, 9:00 – 9:15 AM
+
             """)
     }
 
@@ -55,7 +57,8 @@ import Testing
             """
         let text = render(timed(notes))
         #expect(text.contains("url: https://acme.zoom.us/j/123456?pwd=abc\n"))
-        #expect(text.hasSuffix("# Standup\n\nAgenda: the Q3 numbers.\n\nJoin:\n"))
+        #expect(text.contains("- **Join:** <https://acme.zoom.us/j/123456?pwd=abc>\n"))
+        #expect(text.hasSuffix("## Description\n\nAgenda: the Q3 numbers.\n\nJoin:\n"))
     }
 
     @Test func linkInTheLocationIsTheJoinLink() {
@@ -140,5 +143,59 @@ import Testing
         let floating = Occurrence.timing(start: at, end: at, eventZone: nil, floatingZone: TimeZone(identifier: "UTC")!)
         #expect(floating == .timed(start: CivilDateTime(CivilDate(2026, 9, 30), 15, 30),
                                    end: CivilDateTime(CivilDate(2026, 9, 30), 15, 30), zone: nil))
+    }
+
+    // MARK: - The body
+
+    @Test func bodyLaysOutTheDetails() {
+        let e = timed("Agenda.", location: "Room 5A", url: "https://docs.example/x",
+                      attendees: [Attendee(name: "Jane Doe", email: "j@x"), Attendee(name: "Me", isCurrentUser: true)])
+        let text = EventFile.render(e, source: "s", attendees: ["[[Jane Doe]]"], homeZone: "America/New_York")
+        #expect(text.hasSuffix("""
+            # Standup
+
+            - **When:** Tuesday 22 September 2026, 9:00 – 9:15 AM
+            - **Where:** Room 5A
+            - **Link:** <https://docs.example/x>
+
+            ## Attendees
+
+            - [[Jane Doe]]
+
+            ## Description
+
+            Agenda.
+
+            """))
+    }
+
+    @Test func aboveTheCapTheBodySaysHowMany() {
+        let many = (1...20).map { Attendee(name: "P\($0)", email: "p\($0)@x") } + [Attendee(name: "Me", isCurrentUser: true)]
+        let text = EventFile.render(timed(attendees: many), source: "s", attendees: nil)
+        #expect(text.hasSuffix("## Attendees\n\n20 attendees\n"))
+        #expect(!text.contains("attendees:"))
+        #expect(!EventFile.render(timed(), source: "s", attendees: nil).contains("## Attendees"))
+    }
+
+    @Test func whenReadsLikeACalendar() {
+        let d = { (y: Int, m: Int, day: Int) in CivilDate(y, m, day) }
+        let t = { (date: CivilDate, h: Int, mi: Int) in CivilDateTime(date, h, mi) }
+        let sep21 = d(2026, 9, 21)
+        let when = { (timing: EventRecord.Timing) in When.text(timing, homeZone: "America/New_York") }
+        #expect(when(.timed(start: t(sep21, 9, 30), end: t(sep21, 10, 0), zone: nil)) == "Monday 21 September 2026, 9:30 – 10:00 AM")
+        #expect(when(.timed(start: t(sep21, 11, 30), end: t(sep21, 12, 30), zone: nil)) == "Monday 21 September 2026, 11:30 AM – 12:30 PM")
+        #expect(when(.timed(start: t(sep21, 0, 0), end: t(sep21, 0, 0), zone: nil)) == "Monday 21 September 2026, 12:00 AM")
+        #expect(when(.timed(start: t(sep21, 22, 0), end: t(d(2026, 9, 22), 1, 0), zone: nil))
+            == "Monday 21 September 2026, 10:00 PM – Tuesday 22 September 2026, 1:00 AM")
+        // Your own zone goes unsaid; any other is named by its city.
+        #expect(when(.timed(start: t(sep21, 14, 30), end: t(sep21, 15, 30), zone: "America/New_York")) == "Monday 21 September 2026, 2:30 – 3:30 PM")
+        #expect(when(.timed(start: t(sep21, 14, 30), end: t(sep21, 15, 30), zone: "Europe/Budapest")) == "Monday 21 September 2026, 2:30 – 3:30 PM Budapest time")
+        #expect(when(.timed(start: t(sep21, 9, 0), end: t(sep21, 10, 0), zone: "America/Los_Angeles")).hasSuffix("AM Los Angeles time"))
+        #expect(When.text(.timed(start: t(sep21, 9, 0), end: t(sep21, 10, 0), zone: "Asia/Tokyo"), homeZone: nil) == "Monday 21 September 2026, 9:00 – 10:00 AM")
+        // All day: one day, several, across a month and a year.
+        #expect(when(.allDay(first: sep21, last: sep21)) == "Monday 21 September 2026, all day")
+        #expect(when(.allDay(first: sep21, last: d(2026, 9, 22))) == "Monday 21 – Tuesday 22 September 2026, all day")
+        #expect(when(.allDay(first: d(2026, 9, 30), last: d(2026, 10, 1))) == "Wednesday 30 September – Thursday 1 October 2026, all day")
+        #expect(when(.allDay(first: d(2026, 12, 31), last: d(2027, 1, 1))) == "Thursday 31 December 2026 – Friday 1 January 2027, all day")
     }
 }
