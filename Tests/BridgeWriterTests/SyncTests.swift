@@ -396,7 +396,8 @@ extension Harness {
         h.options.explain = true
         h.editEvent("3f2a9c@fastmail.com") { $0.location = "Room 5A" }
         let r = try h.sync()
-        #expect(r.details[designReview] == ["location"])
+        // The body lays the location out too.
+        #expect(r.details[designReview] == ["location", "body"])
         #expect(r.description.contains("changed: location"))
         #expect(!r.description.contains("Room 5A"))
     }

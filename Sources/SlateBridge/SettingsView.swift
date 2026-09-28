@@ -41,6 +41,15 @@ struct GeneralPane: View {
                         value: $model.settings.monthsBack, in: 0...12)
                 Stepper("\(model.settings.monthsAhead) months ahead", value: $model.settings.monthsAhead, in: 1...24)
             }
+            Section("Time zone") {
+                Picker("Home time zone", selection: Binding(
+                    get: { model.settings.homeZone ?? TimeZone.current.identifier },
+                    set: { model.settings.homeZone = $0 })) {
+                    ForEach(TimeZone.knownTimeZoneIdentifiers.sorted(), id: \.self) { Text($0).tag($0) }
+                }
+                Text("Meetings held in any other zone say so in their note: “2:30 – 3:30 PM Budapest time”.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("Attendees") {
                 Stepper("No list above \(model.settings.attendeeCap) people",
                         value: $model.settings.attendeeCap, in: 0...100)

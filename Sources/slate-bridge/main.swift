@@ -19,6 +19,9 @@ let usage = """
       --attendee-cap N      no attendee list above N (default 12)
       --confirm SOURCE      delete for SOURCE even though its read came back
                             empty (repeatable)
+      --home-zone ZONE      your own time zone; meetings in any other say so in
+                            their body (default: the records' homeZone, or with
+                            --live this Mac's zone)
       --explain             for each updated file, which keys changed (names
                             only, no values)
       --selection FILE      with --live, which calendars and contacts accounts
@@ -267,6 +270,9 @@ while !args.isEmpty {
         guard let n = Int(value), n >= 0 else { fail("--attendee-cap wants a number") }
         options.attendeeCap = n
     case "--confirm": options.confirmedEmpty.insert(value)
+    case "--home-zone":
+        guard TimeZone(identifier: value) != nil else { fail("--home-zone wants a zone like America/New_York") }
+        options.homeZone = value
     default: fail("unknown option \(flag)\n\n\(usage)")
     }
 }
@@ -307,11 +313,13 @@ do {
             let cals = (selection.calendars[key] ?? []).map { titles[$0] ?? "(missing)" }.sorted()
             note("\(selection.names[key] ?? key): calendars \(cals.joined(separator: ", ")); \(selection.containers[key]?.count ?? 0) contacts containers")
         }
+        options.homeZone = options.homeZone ?? TimeZone.current.identifier
         let (window, firstDay) = Window.around(Date())
         options.windowStart = options.windowStart ?? firstDay
         accounts = sources.read(selection, window: window)
     } else {
         let records = try JSONDecoder().decode(RecordSet.self, from: Data(contentsOf: recordsFile!))
+        options.homeZone = options.homeZone ?? records.homeZone
         accounts = AccountRead.from(records)
     }
     let report = try Sync.run(vault: vault, store: store, accounts: accounts, options: options)

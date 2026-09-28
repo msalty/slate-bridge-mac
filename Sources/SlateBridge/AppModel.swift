@@ -115,6 +115,7 @@ final class AppModel: ObservableObject {
             let (window, firstDay) = Window.around(Date(), monthsBack: s.monthsBack, monthsAhead: s.monthsAhead)
             var options = SyncOptions()
             options.attendeeCap = s.attendeeCap
+            options.homeZone = s.homeZone
             options.windowStart = firstDay
             options.confirmedEmpty = confirming
             let result: Result<SyncReport, Error> = Result {

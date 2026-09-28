@@ -27,6 +27,7 @@ final class Harness {
         store = ManifestStore(url: dir.appendingPathComponent("state/manifest.json"))
         try FileManager.default.createDirectory(at: vault, withIntermediateDirectories: true)
         records = try JSONDecoder().decode(RecordSet.self, from: Data(contentsOf: fixtures.appendingPathComponent("records.json")))
+        options.homeZone = records.homeZone
         if seedUserFiles {
             for f in userFiles { try write(f, try String(contentsOf: fixtures.appendingPathComponent("vault/\(f)"), encoding: .utf8)) }
         }

@@ -15,12 +15,17 @@ struct AppSettings: Codable, Equatable {
     var attendeeCap = 12
     var monthsBack = 1
     var monthsAhead = 3
+    /// The owner's own zone, fixed once chosen: meetings held in any other
+    /// say so in their body. Not the Mac's zone of the moment, or travelling
+    /// would rewrite every meeting.
+    var homeZone: String?
 
     static let key = "settings"
 
     static func load() -> AppSettings {
-        guard let data = UserDefaults.standard.data(forKey: key),
-              let s = try? JSONDecoder().decode(AppSettings.self, from: data) else { return AppSettings() }
+        var s = UserDefaults.standard.data(forKey: key)
+            .flatMap { try? JSONDecoder().decode(AppSettings.self, from: $0) } ?? AppSettings()
+        if s.homeZone == nil { s.homeZone = TimeZone.current.identifier }
         return s
     }
 

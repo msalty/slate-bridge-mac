@@ -5,6 +5,8 @@ public struct SyncOptions: Sendable {
     public var calendarRoot = "backstage/calendar"
     public var contactsRoot = "Contacts/Address Book"
     public var attendeeCap = AttendeeLinking.defaultCap
+    /// The owner's own zone: meetings held in any other say so in the body.
+    public var homeZone: String?
     /// The window's first day, to report why an event went (§6.3).
     public var windowStart: CivilDate?
     /// Say which keys changed in each updated file (names only, no values).
@@ -299,7 +301,7 @@ public final class Sync {
 
     func event(_ e: EventRecord, _ a: AccountRead, _ directory: ContactDirectory) throws {
         let attendees = AttendeeLinking.items(e.attendees, directory: directory, cap: options.attendeeCap)
-        let text = EventFile.render(e, source: a.source, attendees: attendees)
+        let text = EventFile.render(e, source: a.source, attendees: attendees, homeZone: options.homeZone)
         guard var entry = manifest[a.source, e.uid] else { return try createEvent(e, a, text) }
         entry.gen = gen
         entry.firstDay = e.timing.firstDay.description
