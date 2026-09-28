@@ -45,6 +45,18 @@ uid: 3f2a9c@fastmail.com
 
 # Design review
 
+- **When:** Monday 21 September 2026, 9:30 – 10:00 AM
+- **Where:** Room 4B
+- **Link:** <https://meet.example/abc>
+- **Calendar:** Work
+
+## Attendees
+
+- [[Jane Doe]]
+- Sam Ortiz
+
+## Description
+
 Walk through the onboarding flow before it goes to build.
 ```
 
@@ -56,6 +68,10 @@ Walk through the onboarding flow before it goes to build.
 - **Attendees who are your contacts become links.** Anyone else is plain
   text, you are left out, and a meeting with more than 12 other attendees gets
   no list.
+- **The body lays the details out for reading**: when, where, the join link,
+  the calendar, who's invited, and the description, in English with a 12-hour
+  clock. A meeting held outside your home time zone (a setting) says so:
+  "2:30 – 3:30 PM Budapest time".
 - **Descriptions are kept short.** Conference-call boilerplate is removed, the
   join link moves into `url:`, and at most about 500 characters are kept.
 
@@ -114,8 +130,8 @@ app → **Open** → **Open**.
 1. Open **Slate Bridge**. A calendar icon appears in the menu bar, and macOS
    asks for access to Calendars and then Contacts.
 2. Click the icon → **Settings…**
-   - **General:** choose your vault folder. Also set the window, the attendee
-     cap, and whether it opens at login.
+   - **General:** choose your vault folder. Also set the window, your home
+     time zone, the attendee cap, and whether it opens at login.
    - **Accounts:** tick the calendars and contacts accounts to include. By
      default everything is ticked except birthday and subscribed calendars.
      You can also rename an account's folder here.

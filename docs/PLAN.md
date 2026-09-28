@@ -10,9 +10,10 @@ the owner is told.
 ## The contract
 
 In msalty/slate, branch `claude/fervent-cannon-09hiz7` until it merges, then
-`main`. Clone it next to this repo as `../slate`. Pinned at **`bfa8752`**: the
-fixtures in `Tests/Fixtures/vault` and `Tests/Fixtures/name-vectors.json` came
-from that commit.
+`main`. Clone it next to this repo as `../slate`. Pinned at **`1e5ac38`**: the
+fixtures in `Tests/Fixtures/vault` match that commit's `docs/examples/vault`
+(the name vectors came from `bfa8752`; `util.ts` and `eventname.ts` are
+unchanged since).
 
 - `docs/calendar-contacts.md` is the spec. Binding: §1.1, §2.1–§2.3, §3, §5.5,
   §6.1–§6.5, §7, §10 Phase C.
@@ -107,6 +108,14 @@ from that commit.
 20. **Accounts pair by name** across Calendar and Contacts, where an account
     usually has the same name on both sides. The `source:` slug is the name's
     slug, and the folder can be renamed in settings.
+21. **A meeting's body lays its details out for reading**, as a contact's
+    does (§2.1 *Body*, added to the spec with the owner in `1e5ac38`):
+    `**When:**`, `**Where:**`, `**Join:**` (a known meeting service) or
+    `**Link:**`, `**Calendar:**`, then `## Attendees` (or how many, above the
+    cap) and `## Description`. English, a 12-hour clock. A meeting held in a
+    zone other than the owner's **home zone** names its city (`Tokyo time`).
+    The home zone is a setting (the Mac's zone when first launched, then
+    fixed), never the zone of the moment.
 
 ### What a live calendar read showed (`dump calendars --summary`)
 

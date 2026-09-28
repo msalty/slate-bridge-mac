@@ -5,7 +5,7 @@ Markdown. **Read `docs/PLAN.md` first.** It holds the decisions and the
 progress checklist.
 
 The format contract is in msalty/slate, cloned at `../slate` (branch
-`claude/fervent-cannon-09hiz7` until it merges; fixtures pinned at `bfa8752`):
+`claude/fervent-cannon-09hiz7` until it merges; fixtures pinned at `1e5ac38`):
 `docs/calendar-contacts.md`, `docs/examples/`, `src/core/eventname.ts`,
 `src/core/util.ts`. The owner's brief and that doc win over this repo.
 
