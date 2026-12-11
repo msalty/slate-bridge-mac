@@ -4,6 +4,11 @@ A macOS menu-bar app that writes calendars and contacts into a Slate vault as
 Markdown. **Read `docs/PLAN.md` first.** It holds the decisions and the
 progress checklist.
 
+The same engine is also being taken to a headless Linux container,
+`slate-bridge-server`. **Before any work under `server/` or `docker/`, or on
+the Linux build, read `docs/SERVER-PLAN.md`.** It holds that plan, its open
+decisions and its checklist.
+
 The format contract is in msalty/slate, cloned at `../slate` (branch
 `claude/fervent-cannon-09hiz7` until it merges; fixtures pinned at `1e5ac38`):
 `docs/calendar-contacts.md`, `docs/examples/`, `src/core/eventname.ts`,
@@ -20,6 +25,25 @@ The format contract is in msalty/slate, cloned at `../slate` (branch
   prompt (Calendars, Contacts). Until asked otherwise, test against a scratch
   folder, never the real vault.
 - Keep commits small and descriptive. **Ask before pushing or opening a PR.**
+
+## Two helpers, one engine
+
+| Path | What | Builds on |
+| --- | --- | --- |
+| `Sources/BridgeCore`, `Sources/BridgeWriter`, `Sources/slate-bridge` | The engine and CLI, shared | macOS and Linux |
+| `Sources/BridgeSources`, `Sources/SlateBridge`, `Support/` | EventKit sources and the menu-bar app | macOS only |
+| `server/` | Python connectors, supervisor, web UI | Linux (container) |
+| `docker/` | Dockerfile, `compose.yaml` | Linux (container) |
+
+- Server code uses only the engine's library products and the CLI, never
+  `BridgeSources` or the app.
+- The records JSON and the CLI's flags are the contract between Python and
+  Swift. Change them on purpose, bump the JSON's `version`, and update both
+  sides in the same change.
+- An engine change must keep the tests green on both macOS and Linux.
+- Separate CI workflows, tags (`mac-v…`, `server-v…`) and changelogs.
+- Server testing uses dedicated test accounts and scratch vaults only, never
+  the owner's accounts or vault.
 
 ## Commands
 
