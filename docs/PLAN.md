@@ -9,16 +9,24 @@ the owner is told.
 
 ## The contract
 
-In msalty/slate, branch `claude/fervent-cannon-09hiz7` until it merges, then
-`main`. Clone it next to this repo as `../slate`. Pinned at **`1e5ac38`**: the
-fixtures in `Tests/Fixtures/vault` match that commit's `docs/examples/vault`
-(the name vectors came from `bfa8752`; `util.ts` and `eventname.ts` are
-unchanged since).
+In msalty/slate, `main` (the rename of Slate's folder to `.backstage/` is on
+branch `claude/hopeful-heisenberg-gu4c5p` until it merges). Clone it next to
+this repo as `../slate`. Pinned at **`347fedb`**: the fixtures in
+`Tests/Fixtures/vault` match that commit's `docs/examples/vault`, and the name
+vectors came from its `util.ts` and `eventname.ts`.
+
+Slate's folder was `backstage/` until `347fedb`. The vault scan goes into
+`.backstage/` at the root and no other hidden folder, new meetings go to
+`.backstage/calendar/`, and a file at the old address (`backstage/calendar/`,
+`backstage/trash/`) counts as Slate's while Slate moves vaults across, so a
+meeting is followed there by `uid:` and the old trash is still trash
+(`docs/calendar-contacts.md` §2.1). Those legacy checks can go once every vault
+has been moved.
 
 - `docs/calendar-contacts.md` is the spec. Binding: §1.1, §2.1–§2.3, §3, §5.5,
   §6.1–§6.5, §7, §10 Phase C.
 - `docs/examples/vault/` is copied to `Tests/Fixtures/vault/`. Files under
-  `backstage/calendar/` and `Contacts/Address Book/` must come out byte for byte.
+  `.backstage/calendar/` and `Contacts/Address Book/` must come out byte for byte.
   The rest are the user's files, and are fixtures for "never touch".
 - `src/core/eventname.ts` (`importedNoteName`) and `src/core/util.ts`
   (`safeSegment`, `fitSegment`) are ported exactly. They are checked against
@@ -26,7 +34,7 @@ unchanged since).
 
 ## Layout written into the vault
 
-- Meetings: `backstage/calendar/<Account>/<year>/<month>/<title> (<tag>).md`.
+- Meetings: `.backstage/calendar/<Account>/<year>/<month>/<title> (<tag>).md`.
 - Contacts: `Contacts/Address Book/<Account>/<name>.md`.
 - The account folder is always there, even with one account.
 
@@ -56,7 +64,7 @@ unchanged since).
    reported, never guessed.
 5. **Contact names**: the clash check runs only when a name is chosen (first
    write, or an upstream rename). A clash is any `.md`/`.txt` outside
-   `backstage/` with the same stem, ignoring case. Try `org`, then the email
+   `.backstage/` with the same stem, ignoring case. Try `org`, then the email
    local part, then ` 2`. On a first run the order is account (settings order),
    then name, then uid. A later clash with a user note is reported, not renamed.
 6. **Upstream contact rename** renames the file only while it still has the
@@ -177,3 +185,6 @@ keys that changed in any rewrite.
 - [x] 4 Contacts source (checked with `dump contacts --summary`)
 - [x] 5 Events source (checked with `dump calendars --summary`; `sync --live` into a scratch folder next)
 - [x] 6 App (menu bar, settings, scheduling, login item, icon; `scripts/build-app.sh`)
+- [ ] Slate's folder renamed to `.backstage/` (Slate `347fedb`): writes, scan,
+      old-address handling, fixtures and name vectors done; `swift test` not yet
+      run on macOS or Linux

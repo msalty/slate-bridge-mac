@@ -36,6 +36,8 @@ public enum Names {
         // .trim(): after the collapse every whitespace run is one space.
         while scalars.first == " " { scalars.removeFirst() }
         while scalars.last == " " { scalars.removeLast() }
+        // .replace(/^[. ]+/, ''): a leading dot hides a file, and Slate's sync skips it.
+        while let first = scalars.first, first == "." || first == " " { scalars.removeFirst() }
         // .replace(/[. ]+$/, '')
         while let last = scalars.last, last == "." || last == " " { scalars.removeLast() }
         var s = String(String.UnicodeScalarView(scalars))

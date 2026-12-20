@@ -179,6 +179,34 @@
   [
    "👩‍👩‍👧‍👦 family",
    "👩‍👩‍👧‍👦 family"
+  ],
+  [
+   ".NET sync",
+   "NET sync"
+  ],
+  [
+   ".hidden",
+   "hidden"
+  ],
+  [
+   "..",
+   "Untitled"
+  ],
+  [
+   ".",
+   "Untitled"
+  ],
+  [
+   " . . leading",
+   "leading"
+  ],
+  [
+   ".backstage",
+   "backstage"
+  ],
+  [
+   "...trailing too...",
+   "trailing too"
   ]
  ],
  "fitSegment": [
@@ -2431,6 +2459,356 @@
    "👩‍👩‍👧‍👦 family",
    120,
    "👩‍👩‍👧‍👦 family"
+  ],
+  [
+   "NET sync",
+   0,
+   "Untitled"
+  ],
+  [
+   "NET sync",
+   1,
+   "N"
+  ],
+  [
+   "NET sync",
+   4,
+   "NET"
+  ],
+  [
+   "NET sync",
+   50,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   100,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   112,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   113,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   114,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   119,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   120,
+   "NET sync"
+  ],
+  [
+   "hidden",
+   0,
+   "Untitled"
+  ],
+  [
+   "hidden",
+   1,
+   "h"
+  ],
+  [
+   "hidden",
+   4,
+   "hidd"
+  ],
+  [
+   "hidden",
+   50,
+   "hidden"
+  ],
+  [
+   "hidden",
+   100,
+   "hidden"
+  ],
+  [
+   "hidden",
+   112,
+   "hidden"
+  ],
+  [
+   "hidden",
+   113,
+   "hidden"
+  ],
+  [
+   "hidden",
+   114,
+   "hidden"
+  ],
+  [
+   "hidden",
+   119,
+   "hidden"
+  ],
+  [
+   "hidden",
+   120,
+   "hidden"
+  ],
+  [
+   "Untitled",
+   0,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   1,
+   "U"
+  ],
+  [
+   "Untitled",
+   4,
+   "Unti"
+  ],
+  [
+   "Untitled",
+   50,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   100,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   112,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   113,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   114,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   119,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   120,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   0,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   1,
+   "U"
+  ],
+  [
+   "Untitled",
+   4,
+   "Unti"
+  ],
+  [
+   "Untitled",
+   50,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   100,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   112,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   113,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   114,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   119,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   120,
+   "Untitled"
+  ],
+  [
+   "leading",
+   0,
+   "Untitled"
+  ],
+  [
+   "leading",
+   1,
+   "l"
+  ],
+  [
+   "leading",
+   4,
+   "lead"
+  ],
+  [
+   "leading",
+   50,
+   "leading"
+  ],
+  [
+   "leading",
+   100,
+   "leading"
+  ],
+  [
+   "leading",
+   112,
+   "leading"
+  ],
+  [
+   "leading",
+   113,
+   "leading"
+  ],
+  [
+   "leading",
+   114,
+   "leading"
+  ],
+  [
+   "leading",
+   119,
+   "leading"
+  ],
+  [
+   "leading",
+   120,
+   "leading"
+  ],
+  [
+   "backstage",
+   0,
+   "Untitled"
+  ],
+  [
+   "backstage",
+   1,
+   "b"
+  ],
+  [
+   "backstage",
+   4,
+   "back"
+  ],
+  [
+   "backstage",
+   50,
+   "backstage"
+  ],
+  [
+   "backstage",
+   100,
+   "backstage"
+  ],
+  [
+   "backstage",
+   112,
+   "backstage"
+  ],
+  [
+   "backstage",
+   113,
+   "backstage"
+  ],
+  [
+   "backstage",
+   114,
+   "backstage"
+  ],
+  [
+   "backstage",
+   119,
+   "backstage"
+  ],
+  [
+   "backstage",
+   120,
+   "backstage"
+  ],
+  [
+   "trailing too",
+   0,
+   "Untitled"
+  ],
+  [
+   "trailing too",
+   1,
+   "t"
+  ],
+  [
+   "trailing too",
+   4,
+   "trai"
+  ],
+  [
+   "trailing too",
+   50,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   100,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   112,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   113,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   114,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   119,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   120,
+   "trailing too"
   ]
  ],
  "numberedSegment": [
@@ -3333,6 +3711,146 @@
    "👩‍👩‍👧‍👦 family",
    100,
    "👩‍👩‍👧‍👦 family 100"
+  ],
+  [
+   "NET sync",
+   1,
+   "NET sync"
+  ],
+  [
+   "NET sync",
+   2,
+   "NET sync 2"
+  ],
+  [
+   "NET sync",
+   13,
+   "NET sync 13"
+  ],
+  [
+   "NET sync",
+   100,
+   "NET sync 100"
+  ],
+  [
+   "hidden",
+   1,
+   "hidden"
+  ],
+  [
+   "hidden",
+   2,
+   "hidden 2"
+  ],
+  [
+   "hidden",
+   13,
+   "hidden 13"
+  ],
+  [
+   "hidden",
+   100,
+   "hidden 100"
+  ],
+  [
+   "Untitled",
+   1,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   2,
+   "Untitled 2"
+  ],
+  [
+   "Untitled",
+   13,
+   "Untitled 13"
+  ],
+  [
+   "Untitled",
+   100,
+   "Untitled 100"
+  ],
+  [
+   "Untitled",
+   1,
+   "Untitled"
+  ],
+  [
+   "Untitled",
+   2,
+   "Untitled 2"
+  ],
+  [
+   "Untitled",
+   13,
+   "Untitled 13"
+  ],
+  [
+   "Untitled",
+   100,
+   "Untitled 100"
+  ],
+  [
+   "leading",
+   1,
+   "leading"
+  ],
+  [
+   "leading",
+   2,
+   "leading 2"
+  ],
+  [
+   "leading",
+   13,
+   "leading 13"
+  ],
+  [
+   "leading",
+   100,
+   "leading 100"
+  ],
+  [
+   "backstage",
+   1,
+   "backstage"
+  ],
+  [
+   "backstage",
+   2,
+   "backstage 2"
+  ],
+  [
+   "backstage",
+   13,
+   "backstage 13"
+  ],
+  [
+   "backstage",
+   100,
+   "backstage 100"
+  ],
+  [
+   "trailing too",
+   1,
+   "trailing too"
+  ],
+  [
+   "trailing too",
+   2,
+   "trailing too 2"
+  ],
+  [
+   "trailing too",
+   13,
+   "trailing too 13"
+  ],
+  [
+   "trailing too",
+   100,
+   "trailing too 100"
   ]
  ],
  "importedNoteName": [
@@ -4010,6 +4528,111 @@
    "👩‍👩‍👧‍👦 family",
    "b36177ac",
    "👩‍👩‍👧‍👦 family (b36177ac)"
+  ],
+  [
+   ".NET sync",
+   "a41b",
+   "NET sync (a41b)"
+  ],
+  [
+   ".NET sync",
+   "c0ffee",
+   "NET sync (c0ffee)"
+  ],
+  [
+   ".NET sync",
+   "b36177ac",
+   "NET sync (b36177ac)"
+  ],
+  [
+   ".hidden",
+   "a41b",
+   "hidden (a41b)"
+  ],
+  [
+   ".hidden",
+   "c0ffee",
+   "hidden (c0ffee)"
+  ],
+  [
+   ".hidden",
+   "b36177ac",
+   "hidden (b36177ac)"
+  ],
+  [
+   "..",
+   "a41b",
+   "Untitled (a41b)"
+  ],
+  [
+   "..",
+   "c0ffee",
+   "Untitled (c0ffee)"
+  ],
+  [
+   "..",
+   "b36177ac",
+   "Untitled (b36177ac)"
+  ],
+  [
+   ".",
+   "a41b",
+   "Untitled (a41b)"
+  ],
+  [
+   ".",
+   "c0ffee",
+   "Untitled (c0ffee)"
+  ],
+  [
+   ".",
+   "b36177ac",
+   "Untitled (b36177ac)"
+  ],
+  [
+   " . . leading",
+   "a41b",
+   "leading (a41b)"
+  ],
+  [
+   " . . leading",
+   "c0ffee",
+   "leading (c0ffee)"
+  ],
+  [
+   " . . leading",
+   "b36177ac",
+   "leading (b36177ac)"
+  ],
+  [
+   ".backstage",
+   "a41b",
+   "backstage (a41b)"
+  ],
+  [
+   ".backstage",
+   "c0ffee",
+   "backstage (c0ffee)"
+  ],
+  [
+   ".backstage",
+   "b36177ac",
+   "backstage (b36177ac)"
+  ],
+  [
+   "...trailing too...",
+   "a41b",
+   "trailing too (a41b)"
+  ],
+  [
+   "...trailing too...",
+   "c0ffee",
+   "trailing too (c0ffee)"
+  ],
+  [
+   "...trailing too...",
+   "b36177ac",
+   "trailing too (b36177ac)"
   ]
  ]
 }

@@ -64,9 +64,21 @@ final class Vault {
         Set(((try? fm.contentsOfDirectory(atPath: url(dir).path)) ?? []).map { $0.lowercased() })
     }
 
-    /// Every file under the vault, skipping hidden files and folders.
+    /// Slate's own folder at the vault's root. A dot-folder, so the walk below
+    /// would skip it with every other hidden name; it is walked on its own.
+    static let backstage = ".backstage"
+    /// Its name before Slate renamed it. Slate moves a vault's files across by
+    /// itself; until it has, a meeting or the trash can still be here.
+    static let legacyBackstage = "backstage"
+
+    /// Every file under the vault, skipping hidden files and folders except
+    /// Slate's own `.backstage/` at the root (and hidden names inside it).
     func allFiles() -> [String] {
-        guard let e = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey],
+        (files(under: root) + files(under: url(Self.backstage))).sorted()
+    }
+
+    private func files(under dir: URL) -> [String] {
+        guard let e = fm.enumerator(at: dir, includingPropertiesForKeys: [.isRegularFileKey],
                                     options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { return [] }
         var out: [String] = []
         let base = root.path.hasSuffix("/") ? root.path : root.path + "/"
@@ -75,7 +87,7 @@ final class Vault {
             let p = u.standardizedFileURL.path
             if p.hasPrefix(base) { out.append(String(p.dropFirst(base.count))) }
         }
-        return out.sorted()
+        return out
     }
 
     static func isNote(_ path: String) -> Bool {
@@ -87,8 +99,22 @@ final class Vault {
         ((path as NSString).lastPathComponent as NSString).deletingPathExtension
     }
 
-    static func isBackstage(_ path: String) -> Bool { path.lowercased().hasPrefix("backstage/") }
-    static func isTrash(_ path: String) -> Bool { path.lowercased().hasPrefix("backstage/trash/") }
+    /// In Slate's own folder, where nothing answers to a bare link: under
+    /// `.backstage/`, or Slate's or this helper's files at the old address
+    /// (its trash and `calendar/`). A folder of the owner's that happens to be
+    /// called `backstage` is not Slate's, as Slate itself sees it.
+    static func isBackstage(_ path: String) -> Bool {
+        let p = path.lowercased()
+        return p.hasPrefix(backstage + "/")
+            || p.hasPrefix(legacyBackstage + "/calendar/") || p.hasPrefix(legacyBackstage + "/trash/")
+    }
+
+    /// In Slate's trash, at its address or its old one: a meeting deleted on a
+    /// device that has not moved its files across yet goes to the old one.
+    static func isTrash(_ path: String) -> Bool {
+        let p = path.lowercased()
+        return p.hasPrefix(backstage + "/trash/") || p.hasPrefix(legacyBackstage + "/trash/")
+    }
 }
 
 /// The two frontmatter keys that say who owns a file (§2.3), read the way

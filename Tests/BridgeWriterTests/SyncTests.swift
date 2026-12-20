@@ -51,7 +51,7 @@ import Testing
         #expect(h.read(designReview) == original)
         #expect(again.changes.isEmpty)
         // No second copy beside it.
-        #expect(h.tree().keys.filter { $0.hasPrefix("backstage/calendar/Fastmail/2026/09/Design review") }.count == 1)
+        #expect(h.tree().keys.filter { $0.hasPrefix(".backstage/calendar/Fastmail/2026/09/Design review") }.count == 1)
         // And gone upstream, it is still not deleted.
         h.removeEvent("3f2a9c@fastmail.com")
         try h.sync()
@@ -82,19 +82,19 @@ import Testing
         try h.write(officeClosed, text)
         try h.sync()
         #expect(h.read(officeClosed) == text)
-        #expect(h.exists("backstage/calendar/Fastmail/2026/09/Office closed (3a770).md"))
+        #expect(h.exists(".backstage/calendar/Fastmail/2026/09/Office closed (3a770).md"))
     }
 
     @Test func movedFileIsFollowed() throws {
         let h = try Harness()
         try h.sync()
         try h.move(janeFastmail, "People/Jane.md")
-        try h.move(tokyoSync, "backstage/calendar/Elsewhere/Tokyo.md")
+        try h.move(tokyoSync, ".backstage/calendar/Elsewhere/Tokyo.md")
         h.editContact("jane-doe@fastmail.com") { $0.department = "Research" }
         h.editEvent("0e9d44@work.example") { $0.location = "Shibuya" }
         let r = try h.sync()
         #expect(try #require(h.read("People/Jane.md")).contains("department: Research\n"))
-        #expect(try #require(h.read("backstage/calendar/Elsewhere/Tokyo.md")).contains("location: Shibuya\n"))
+        #expect(try #require(h.read(".backstage/calendar/Elsewhere/Tokyo.md")).contains("location: Shibuya\n"))
         #expect(!h.exists(janeFastmail))
         #expect(!h.exists(tokyoSync))
         #expect(r.changes.contains(.moved(from: janeFastmail, to: "People/Jane.md")))
@@ -109,16 +109,82 @@ import Testing
     @Test func trashedFileIsNotFollowedAndIsWrittenAfresh() throws {
         let h = try Harness()
         try h.sync()
-        let trashed = "backstage/trash/Design review (b361).md"
+        let trashed = ".backstage/trash/Design review (b361).md"
         let text = h.read(designReview)!
         try h.move(designReview, trashed)
         h.editEvent("3f2a9c@fastmail.com") { $0.title = "Design review, v2" }
         let r = try h.sync()
         // Written afresh, so named from the title it has now.
-        let fresh = "backstage/calendar/Fastmail/2026/09/Design review, v2 (b361).md"
+        let fresh = ".backstage/calendar/Fastmail/2026/09/Design review, v2 (b361).md"
         #expect(r.changes == [.created(fresh)])
         #expect(try #require(h.read(fresh)).contains(#"title: "Design review, v2""#))
         #expect(h.read(trashed) == text)
+    }
+
+    // MARK: - Slate's folder at its old address
+
+    /// The same file at `backstage/` instead of `.backstage/`, as a vault from
+    /// before Slate renamed the folder still has it until Slate moves it.
+    func atOldAddress(_ path: String) -> String { "backstage" + path.dropFirst(".backstage".count) }
+
+    /// Until Slate has moved a vault across, a meeting is found where it is, by
+    /// `uid:`, and updated there: never written a second time at the new one.
+    @Test func meetingAtTheOldAddressIsFollowed() throws {
+        let h = try Harness()
+        try h.sync()
+        let old = atOldAddress(tokyoSync)
+        try h.move(tokyoSync, old)
+        h.editEvent("0e9d44@work.example") { $0.location = "Shibuya" }
+        try h.sync()
+        #expect(try #require(h.read(old)).contains("location: Shibuya\n"))
+        #expect(!h.exists(tokyoSync))
+        #expect(try h.sync().changes.isEmpty)
+    }
+
+    /// And once Slate has moved it, at the new one, with nothing left behind.
+    @Test func meetingMovedAcrossBySlateIsFollowed() throws {
+        let h = try Harness()
+        try h.sync()
+        let old = atOldAddress(tokyoSync)
+        try h.move(tokyoSync, old)
+        try h.sync()
+        try h.move(old, tokyoSync)
+        h.editEvent("0e9d44@work.example") { $0.location = "Shibuya" }
+        try h.sync()
+        #expect(try #require(h.read(tokyoSync)).contains("location: Shibuya\n"))
+        #expect(!h.exists(old))
+        #expect(try h.manifest().entries["work"]?["0e9d44@work.example"]?.path == tokyoSync)
+    }
+
+    /// A meeting deleted on a device that has not moved across yet lands in
+    /// the old trash, and is as deleted there as in the new one.
+    @Test func meetingInTheOldTrashIsNotFollowed() throws {
+        let h = try Harness()
+        try h.sync()
+        let trashed = "backstage/trash/Design review (b361).md"
+        let text = h.read(designReview)!
+        try h.move(designReview, trashed)
+        h.editEvent("3f2a9c@fastmail.com") { $0.title = "Design review, v2" }
+        let r = try h.sync()
+        let fresh = ".backstage/calendar/Fastmail/2026/09/Design review, v2 (b361).md"
+        #expect(r.changes == [.created(fresh)])
+        #expect(h.read(trashed) == text)
+    }
+
+    /// `.backstage/` is a dot-folder, and the only one the scan goes into.
+    @Test func scanGoesIntoDotBackstageAndNoOtherHiddenFolder() throws {
+        let h = try Harness()
+        try h.sync()
+        try h.write(".obsidian/Stray.md", "x")
+        try h.write("Work/.backstage/Stray.md", "x")
+        try h.write(".backstage/.DS_Store", "x")
+        let all = Vault(root: h.vault).allFiles()
+        #expect(all.contains(designReview))
+        #expect(all.contains("Calendar/2026/09/Design review - 2026-09-21.md"))
+        #expect(!all.contains(".obsidian/Stray.md"))
+        #expect(!all.contains("Work/.backstage/Stray.md"))
+        #expect(!all.contains(".backstage/.DS_Store"))
+        #expect(all == all.sorted())
     }
 
     @Test func duplicateUIDIsLoggedAndNothingDeleted() throws {
@@ -127,12 +193,12 @@ import Testing
         let original = h.read(tokyoSync)!
         // A copy made outside Slate, edited; then the original moved.
         try h.write("Copies/Tokyo sync copy.md", original + "\nnotes\n")
-        try h.move(tokyoSync, "backstage/calendar/Work/Tokyo sync (43ce).md")
+        try h.move(tokyoSync, ".backstage/calendar/Work/Tokyo sync (43ce).md")
         h.editEvent("0e9d44@work.example") { $0.title = "Tokyo sync (moved)" }
         let r = try h.sync()
         #expect(r.problems.contains { $0.contains("Copies/Tokyo sync copy.md") })
         #expect(h.read("Copies/Tokyo sync copy.md") == original + "\nnotes\n")
-        #expect(h.read("backstage/calendar/Work/Tokyo sync (43ce).md")!.contains("title: Tokyo sync (moved)\n"))
+        #expect(h.read(".backstage/calendar/Work/Tokyo sync (43ce).md")!.contains("title: Tokyo sync (moved)\n"))
     }
 
     @Test func identicalCopiesKeepTheFirstAndLeaveTheOther() throws {
@@ -168,7 +234,7 @@ import Testing
         }
         try h.sync()
         #expect(try #require(h.read(designReview)).contains("start: 2026-11-02T09:30\n"))
-        #expect(!h.exists("backstage/calendar/Fastmail/2026/11"))
+        #expect(!h.exists(".backstage/calendar/Fastmail/2026/11"))
     }
 
     @Test func contactRenamedUpstreamMovesAndKeepsItsOldNames() throws {
@@ -229,7 +295,7 @@ import Testing
         try h.write(designReview, squatter)
         try h.sync()
         #expect(h.read(designReview) == squatter)
-        #expect(h.exists("backstage/calendar/Fastmail/2026/09/Design review (b3617).md"))
+        #expect(h.exists(".backstage/calendar/Fastmail/2026/09/Design review (b3617).md"))
         for f in userFiles { #expect(h.read(f) == (try String(contentsOf: fixtures.appendingPathComponent("vault/\(f)"), encoding: .utf8))) }
     }
 
@@ -240,7 +306,7 @@ import Testing
         try h.write(officeClosed, text)
         try h.sync()
         #expect(h.read(officeClosed) == text)
-        #expect(h.exists("backstage/calendar/Fastmail/2026/09/Office closed (3a770).md"))
+        #expect(h.exists(".backstage/calendar/Fastmail/2026/09/Office closed (3a770).md"))
     }
 
     // MARK: - Deletion (§6.2)
@@ -259,8 +325,8 @@ import Testing
         #expect(r.changes == [.deleted(tokyoSync, reason: "cancelled upstream")])
         #expect(!h.exists(tokyoSync))
         // The empty month and year folders go; the account folder stays.
-        #expect(!h.exists("backstage/calendar/Work/2026/10"))
-        #expect(h.exists("backstage/calendar/Work/2026/11/Later (\(Naming.sha256Hex("later@work.example").prefix(4))).md"))
+        #expect(!h.exists(".backstage/calendar/Work/2026/10"))
+        #expect(h.exists(".backstage/calendar/Work/2026/11/Later (\(Naming.sha256Hex("later@work.example").prefix(4))).md"))
         #expect(try h.manifest().entries["work"]?["0e9d44@work.example"] == nil)
     }
 
@@ -270,8 +336,8 @@ import Testing
         h.removeEvent("0e9d44@work.example")
         h.options.confirmedEmpty = ["work"]
         try h.sync()
-        #expect(!h.exists("backstage/calendar/Work/2026"))
-        #expect(h.exists("backstage/calendar/Work"))
+        #expect(!h.exists(".backstage/calendar/Work/2026"))
+        #expect(h.exists(".backstage/calendar/Work"))
     }
 
     @Test func slidOutOfTheWindowIsDeletedByGeneration() throws {

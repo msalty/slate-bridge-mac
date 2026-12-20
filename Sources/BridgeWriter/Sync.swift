@@ -2,7 +2,7 @@ import BridgeCore
 import Foundation
 
 public struct SyncOptions: Sendable {
-    public var calendarRoot = "backstage/calendar"
+    public var calendarRoot = ".backstage/calendar"
     public var contactsRoot = "Contacts/Address Book"
     public var attendeeCap = AttendeeLinking.defaultCap
     /// The owner's own zone: meetings held in any other say so in the body.
@@ -59,7 +59,7 @@ public final class Sync {
     var report = SyncReport()
     let gen: Int
 
-    /// Lowercased stem → how many notes outside `backstage/` answer to it:
+    /// Lowercased stem → how many notes outside `.backstage/` answer to it:
     /// the names a link can reach. Kept current as files are written.
     var stems: [String: Int] = [:]
     /// (source, uid) → the paths carrying them, outside the trash. Built only
@@ -269,7 +269,7 @@ public final class Sync {
         return (prior ?? []).filter { $0.lowercased() != stem }
     }
 
-    /// Whether any note outside `backstage/` already answers to `name`.
+    /// Whether any note outside `.backstage/` already answers to `name`.
     func taken(_ name: String) -> Bool { stems[name.lowercased(), default: 0] > 0 }
 
     func remember(_ path: String) {
