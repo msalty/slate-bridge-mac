@@ -33,6 +33,7 @@ const inputs = [
   'x'.repeat(200), 'M'.repeat(120), 'M'.repeat(121), 'a'.repeat(119) + emoji, 'a'.repeat(118) + emoji,
   'a' + emoji.repeat(70), emoji.repeat(61), 'a'.repeat(115) + ' . . . . . . b', 'a'.repeat(113) + '.     x',
   'Lunch with Joe - 2026-09-22', 'Standup (a41b)', '👩‍👩‍👧‍👦 family', 'ab\ud83d', // a lone surrogate on the end
+  '.NET sync', '.hidden', '..', '.', ' . . leading', '.backstage', '...trailing too...',
 ]
 
 const out = { safeSegment: [], fitSegment: [], numberedSegment: [], importedNoteName: [] }

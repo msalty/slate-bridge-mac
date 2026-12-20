@@ -9,8 +9,9 @@ The same engine is also being taken to a headless Linux container,
 the Linux build, read `docs/SERVER-PLAN.md`.** It holds that plan, its open
 decisions and its checklist.
 
-The format contract is in msalty/slate, cloned at `../slate` (branch
-`claude/fervent-cannon-09hiz7` until it merges; fixtures pinned at `1e5ac38`):
+The format contract is in msalty/slate, cloned at `../slate` (`main`; the
+`.backstage/` rename is on branch `claude/hopeful-heisenberg-gu4c5p` until it
+merges; fixtures pinned at `347fedb`):
 `docs/calendar-contacts.md`, `docs/examples/`, `src/core/eventname.ts`,
 `src/core/util.ts`. The owner's brief and that doc win over this repo.
 

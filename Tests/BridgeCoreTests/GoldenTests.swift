@@ -35,17 +35,17 @@ import Testing
 
     @Test func timedFloatingEventWithEveryKey() throws {
         #expect(event("fastmail", "3f2a9c@fastmail.com")
-            == (try fixtureText("vault/backstage/calendar/Fastmail/2026/09/Design review (b361).md")))
+            == (try fixtureText("vault/.backstage/calendar/Fastmail/2026/09/Design review (b361).md")))
     }
 
     @Test func allDayEventOverTwoDays() throws {
         #expect(event("fastmail", "b7c1e0@fastmail.com")
-            == (try fixtureText("vault/backstage/calendar/Fastmail/2026/09/Office closed (3a77).md")))
+            == (try fixtureText("vault/.backstage/calendar/Fastmail/2026/09/Office closed (3a77).md")))
     }
 
     @Test func zonedEventInAnotherAccount() throws {
         #expect(event("work", "0e9d44@work.example")
-            == (try fixtureText("vault/backstage/calendar/Work/2026/10/Tokyo sync (43ce).md")))
+            == (try fixtureText("vault/.backstage/calendar/Work/2026/10/Tokyo sync (43ce).md")))
     }
 
     @Test func fullContact() throws {

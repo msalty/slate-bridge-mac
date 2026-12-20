@@ -147,7 +147,7 @@ number is the phase that delivers it.
 
 | Capability | Mac app | Server | Phase |
 | --- | --- | --- | --- |
-| Meeting files | `backstage/calendar/<Account>/<yyyy>/<mm>/<title> (<tag>).md`, one per occurrence | Reuse `BridgeCore` | 1 |
+| Meeting files | `.backstage/calendar/<Account>/<yyyy>/<mm>/<title> (<tag>).md`, one per occurrence | Reuse `BridgeCore` | 1 |
 | Contact files | `Contacts/Address Book/<Account>/<name>.md` | Reuse | 1 |
 | Fixed meeting filename | Title plus tag; a clash lengthens the tag, then adds a counter | Reuse | 1 |
 | Time rules | Inclusive all-day `end:`; `tz:` on zoned events; none on floating | Reuse; sources hand over the same timing | 1, 3 |
@@ -162,7 +162,7 @@ number is the phase that delivers it.
 | Capability | Mac app | Server | Phase |
 | --- | --- | --- | --- |
 | Ownership | In the manifest, same `source:`, bytes match | Reuse `BridgeWriter`; manifest in `/state` | 1 |
-| Following files | By `uid:`, except into `backstage/trash/` | Reuse | 1 |
+| Following files | By `uid:`, except into `.backstage/trash/` | Reuse | 1 |
 | Safe deletion | Only after a complete read; none on failed, partial or suspiciously empty | Reuse; each connector defines "complete" strictly | 1, 3, 4 |
 | Confirm deletions | Menu action | Web UI button; `--confirm` | 5 |
 | Idempotence | No timestamps, byte-compared atomic writes, mtime untouched | Reuse; verify on bind mounts | 1 |

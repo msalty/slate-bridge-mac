@@ -32,7 +32,7 @@ struct ActivityEntry: Codable, Identifiable, Equatable {
 
         /// The note's name: its filename without `.md`.
         var name: String { ((path as NSString).lastPathComponent as NSString).deletingPathExtension }
-        var isContact: Bool { !path.hasPrefix("backstage/") }
+        var isContact: Bool { !path.hasPrefix(".backstage/") && !path.hasPrefix("backstage/") }
     }
 
     var id = UUID()

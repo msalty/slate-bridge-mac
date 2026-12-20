@@ -116,8 +116,8 @@ final class Harness {
     }
 }
 
-let designReview = "backstage/calendar/Fastmail/2026/09/Design review (b361).md"
-let officeClosed = "backstage/calendar/Fastmail/2026/09/Office closed (3a77).md"
-let tokyoSync = "backstage/calendar/Work/2026/10/Tokyo sync (43ce).md"
+let designReview = ".backstage/calendar/Fastmail/2026/09/Design review (b361).md"
+let officeClosed = ".backstage/calendar/Fastmail/2026/09/Office closed (3a77).md"
+let tokyoSync = ".backstage/calendar/Work/2026/10/Tokyo sync (43ce).md"
 let janeFastmail = "Contacts/Address Book/Fastmail/Jane Doe.md"
 let janeWork = "Contacts/Address Book/Work/Jane Doe (Example Corp).md"

@@ -33,7 +33,7 @@ struct GeneralPane: View {
                     Spacer()
                     Button("Choose…", action: chooseVault)
                 }
-                Text("Meetings go in backstage/calendar/, contacts in Contacts/Address Book/. Nothing else in the vault is touched.")
+                Text("Meetings go in .backstage/calendar/ (a hidden folder), contacts in Contacts/Address Book/. Nothing else in the vault is touched.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Window") {

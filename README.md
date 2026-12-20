@@ -12,19 +12,22 @@ changed.
 
 Slate and Slate Bridge share no code. They meet only at the file format,
 which is specified in Slate's
-[`docs/calendar-contacts.md`](https://github.com/msalty/slate/blob/claude/fervent-cannon-09hiz7/docs/calendar-contacts.md)
+[`docs/calendar-contacts.md`](https://github.com/msalty/slate/blob/main/docs/calendar-contacts.md)
 with worked examples in
-[`docs/examples/`](https://github.com/msalty/slate/tree/claude/fervent-cannon-09hiz7/docs/examples).
+[`docs/examples/`](https://github.com/msalty/slate/tree/main/docs/examples).
 
 ## What it writes
 
 ```
-<vault>/backstage/calendar/<Account>/<year>/<month>/Standup (a41b).md
+<vault>/.backstage/calendar/<Account>/<year>/<month>/Standup (a41b).md
 <vault>/Contacts/Address Book/<Account>/Jane Doe.md
 ```
 
-**Meetings** go in `backstage/`, so Slate keeps them out of search and note
-lists and shows them on the agenda. There is one file per occurrence, from a
+**Meetings** go in `.backstage/`, so Slate keeps them out of search and note
+lists and shows them on the agenda. It is a hidden folder (in Finder, ⌘⇧. shows
+it). Slate called it `backstage/` until it renamed it, and moves an older
+vault's files across by itself; until it has, Slate Bridge finds its meetings
+at the old address and updates them there. There is one file per occurrence, from a
 month back to three months ahead (the window is adjustable):
 
 ```markdown
@@ -95,8 +98,8 @@ Slate Bridge keeps a record of every file it wrote, in
   - a meeting you *Detach* in Slate is yours;
   - it never touches a note it didn't write.
 - **Moved or renamed files.** A file you move or rename is followed by its
-  `uid:`, except into `backstage/trash/`: a trashed meeting that is still on
-  the calendar is written again.
+  `uid:`, except into `.backstage/trash/` (or the old `backstage/trash/`): a
+  trashed meeting that is still on the calendar is written again.
 - **When it deletes.** Only after a complete, successful read. No access, a
   missing calendar or account, or a suspiciously empty result deletes nothing,
   and the menu asks you to confirm before anything goes.
